@@ -7,16 +7,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;900&display=swap" rel="stylesheet">
     <style>
-        :root { --bg: #050505; --black: #000; --white: #fff; --wa: #25D366; --sold: #FF3E00; --accent: #FF8A00; --blue: #00AFFF; --ig: #E1306C; --tt: #000000; }
+        :root { --bg: #050505; --black: #000; --white: #fff; --wa: #25D366; --sold: #FF3E00; --accent: #FF8A00; --blue: #00AFFF; --ig: #E1306C; }
         body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--white); scroll-behavior: smooth; overflow-x: hidden; }
         
         header { background: #000; padding: 50px 5%; text-align: center; border-bottom: 5px solid #111; }
         .main-logo { max-width: 650px; width: 100%; height: auto; display: block; margin: 0 auto; }
 
         /* FLOATING SOCIAL BAR */
-        .social-float { 
-            position: fixed; bottom: 30px; left: 20px; z-index: 5000; display: flex; flex-direction: column; gap: 12px; 
-        }
+        .social-float { position: fixed; bottom: 30px; left: 20px; z-index: 5000; display: flex; flex-direction: column; gap: 12px; }
         .social-icon { 
             width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
             text-decoration: none; color: #fff; font-size: 20px; transition: 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.6);
@@ -24,10 +22,7 @@
         }
         .social-icon.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%); }
         .social-icon.wa { background: #25D366; }
-        .social-icon.tt { 
-            background: #000; 
-            box-shadow: -2px -2px 0px #ff0050, 2px 2px 0px #00f2ea; /* TikTok Glitch Effect */
-        }
+        .social-icon.tt { background: #000; box-shadow: -2px -2px 0px #ff0050, 2px 2px 0px #00f2ea; }
         .social-icon:hover { transform: scale(1.15) rotate(5deg); border-color: #fff; }
 
         /* BANNER */
@@ -35,67 +30,38 @@
         .custom-banner h2 { font-family: 'Anton'; font-size: 2.2rem; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
         .start-custom-btn { background: #000; color: #fff; border: none; padding: 15px 35px; font-weight: 900; cursor: pointer; text-transform: uppercase; margin-top: 15px; border-radius: 5px; }
 
-        /* GALLERY SECTION */
+        /* GALLERY */
         .gallery-section { padding: 80px 5%; }
         .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
-        
-        /* THE RUG CARD & INTERACTIVE HOVER EFFECTS */
-        .art-card { 
-            background: #111; 
-            border: 1px solid #111; 
-            position: relative; 
-            overflow: hidden; 
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Smooth hover curve */
-        }
-        
-        /* 1. Magnify Zoom Effect */
-        .art-card img { 
-            width: 100%; height: 380px; object-fit: cover; 
-            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); /* Slower, smoother zoom */
-        }
+        .art-card { background: #111; border: 1px solid #111; position: relative; overflow: hidden; transition: 0.4s; }
+        .art-card img { width: 100%; height: 380px; object-fit: cover; transition: 0.6s; }
         .art-card:not(.sold-out):hover img { transform: scale(1.05); }
-
-        /* 2. Highlight Border Effect */
-        .art-card:not(.sold-out):hover {
-            border-color: #aaa;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
-        }
+        .art-card:not(.sold-out):hover { border-color: #aaa; }
 
         .sold-label { position: absolute; top: 25px; right: -40px; background: var(--sold); color: white; padding: 5px 45px; transform: rotate(45deg); font-weight: 900; font-size: 0.8rem; display: none; z-index: 50; }
-        
-        /* Sold Out Handling */
-        .art-card.sold-out { opacity: 0.25; filter: grayscale(1); cursor: not-allowed; }
+        .art-card.sold-out { opacity: 0.25; filter: grayscale(1); }
         .art-card.sold-out .sold-label { display: block; }
         
-        /* Order Panel Styling */
-        .order-panel { padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #000; border-top: 1px solid #111; transition: background 0.4s; }
-        .art-card:not(.sold-out):hover .order-panel { background: #0a0a0a; }
+        .order-panel { padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #000; }
+        .rug-id { font-size: 13px; font-weight: 900; transition: 0.4s; }
+        .art-card:hover .rug-id { color: var(--accent); }
+        .order-btn { background: var(--white); color: #000; border: none; padding: 12px 20px; font-weight: 900; cursor: pointer; text-transform: uppercase; }
 
-        .rug-id { font-size: 13px; font-weight: 900; transition: color 0.4s; }
-        .art-card:not(.sold-out):hover .rug-id { color: var(--accent); } /* Highlighting the ID on hover */
-
-        .order-btn { background: var(--white); color: #000; border: none; padding: 12px 20px; font-weight: 900; cursor: pointer; text-transform: uppercase; transition: background 0.3s; }
-        .art-card.sold-out .order-btn { cursor: not-allowed; background: #333; color: #555; }
-        .order-btn:hover { background: var(--blue); color: #000; }
-
-        /* INFO SECTIONS */
+        /* INFO & CONTACT */
         .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 80px 5%; background: #000; border-top: 3px solid #111; }
         .info-box h3 { font-family: 'Anton'; color: var(--accent); font-size: 1.8rem; margin-bottom: 25px; text-transform: uppercase; }
         .info-box p, .info-box li { color: #888; line-height: 1.7; font-size: 0.95rem; margin-bottom: 15px; list-style: none; padding: 0; }
-        .faq-q { font-weight: 900; color: #fff; display: block; margin-bottom: 5px; }
-
-        /* CONTACT PORTAL */
+        
         .contact-section { padding: 100px 5%; background: #050505; border-top: 10px solid #000; }
         .form-container { max-width: 550px; margin: 0 auto; background: #0a0a0a; padding: 45px; border: 1px solid #222; }
         input, textarea, select { width: 100%; padding: 20px; border: 2px solid #222; background: #000; color: #fff; margin-bottom: 20px; font-family: inherit; font-weight: 700; }
         .submit-btn { width: 100%; padding: 25px; background: linear-gradient(90deg, var(--accent), var(--blue)); color: #fff; font-weight: 900; border: none; cursor: pointer; font-size: 1.3rem; }
-        .submit-btn:hover { transform: scale(1.02); }
 
-        /* ADMIN NOTIF */
+        /* ADMIN */
         #adminStatus { position: fixed; top: 20px; right: 20px; background: #FFD700; color: #000; padding: 10px 20px; font-weight: 900; border-radius: 50px; z-index: 3000; display: none; border: 2px solid #000; }
         .admin-tab { position: absolute; top: 15px; left: 15px; z-index: 999; background: #FFD700; color: #000; font-size: 11px; font-weight: 900; padding: 10px; cursor: pointer; border: 2px solid #000; display: none; }
 
-        @media (max-width: 800px) { .info-grid { grid-template-columns: 1fr; } .main-logo { width: 90%; } .social-float { bottom: 20px; left: 10px; } }
+        @media (max-width: 800px) { .info-grid { grid-template-columns: 1fr; } .main-logo { width: 90%; } }
     </style>
 </head>
 <body>
@@ -103,15 +69,9 @@
     <div id="adminStatus">STOCK MANAGER ACTIVE</div>
 
     <div class="social-float">
-        <a href="https://tiktok.com/@rugs_by_somba" target="_blank" class="social-icon tt" title="Watch on TikTok">
-            <i class="fab fa-tiktok"></i>
-        </a>
-        <a href="https://instagram.com/rugs_by_somba" target="_blank" class="social-icon ig" title="Follow on Instagram">
-            <i class="fab fa-instagram"></i>
-        </a>
-        <a href="https://wa.me/25479756747" target="_blank" class="social-icon wa" title="Message on WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-        </a>
+        <a href="https://tiktok.com/@rugs_by_somba" target="_blank" class="social-icon tt"><i class="fab fa-tiktok"></i></a>
+        <a href="https://instagram.com/rugs_by_somba" target="_blank" class="social-icon ig"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/254797567407" target="_blank" class="social-icon wa"><i class="fab fa-whatsapp"></i></a>
     </div>
 
     <header>
@@ -120,7 +80,7 @@
 
     <section class="custom-banner">
         <h2>Custom Tufting Commissions</h2>
-        <p>LOGOS / CHARACTERS / CUSTOM ARTWORK - HAND-TUFTED IN KENYA.</p>
+        <p>HAND-TUFTED FLOOR ART. NAIROBI BASED. NATIONWIDE DELIVERY.</p>
         <button class="start-custom-btn" onclick="startCustom()">Request Custom Design</button>
     </section>
 
@@ -132,17 +92,14 @@
     <section class="info-grid">
         <div class="info-box">
             <h3>Rug Care Guide</h3>
-            <li>🚫 <b>Machine Wash:</b> Strictly no machine washing.</li>
-            <li>✨ <b>Vacuuming:</b> Use a hand-held vacuum only.</li>
-            <li>💧 <b>Cleaning:</b> Blot spills with a damp cloth immediately.</li>
-            <li>✂️ <b>Trimming:</b> If a thread pulls, snip it with scissors.</li>
+            <li>🚫 <b>No Machine Wash:</b> Spot clean only.</li>
+            <li>✨ <b>Vacuuming:</b> Hand-vacuums only. No brushes.</li>
+            <li>✂️ <b>Trimming:</b> Snip loose threads with scissors.</li>
         </div>
         <div class="info-box">
             <h3>F.A.Q.</h3>
-            <span class="faq-q">Delivery Timeline?</span>
-            <p>10-14 days for custom orders from start to finish.</p>
-            <span class="faq-q">Do you deliver nationwide?</span>
-            <p>Yes. We ship from Nairobi to anywhere in Kenya (Fargo/G4S).</p>
+            <p><b>Timeline:</b> 10-14 days for custom work.</p>
+            <p><b>Shipping:</b> Nationwide across Kenya via Fargo/G4S.</p>
         </div>
     </section>
 
@@ -160,8 +117,8 @@
         </div>
     </section>
 
-    <footer style="padding: 60px; text-align: center; background: #000; color: #333; font-weight: 900; font-size: 0.7rem; border-top: 2px solid #111;">
-        RUGS BY SOMBA® 2026 // Kenya's Tufting Laboratory // Worldwide Shipping
+    <footer style="padding: 60px; text-align: center; background: #000; color: #333; font-weight: 900; font-size: 0.7rem;">
+        RUGS BY SOMBA® 2026 // Kenya's Tufting Laboratory
     </footer>
 
     <script>
@@ -217,12 +174,12 @@
         }
 
         function startCustom() {
-            document.getElementById('vision').value = "I have a custom idea: ";
+            document.getElementById('vision').value = "Custom design idea: ";
             document.getElementById('commission').scrollIntoView();
         }
 
         function sendWhatsApp() {
-            const phone = "25479756747";
+            const phone = "254797567407";
             const name = document.getElementById('custName').value;
             const size = document.getElementById('rugSize').value;
             const details = document.getElementById('vision').value;
